@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Hipotecaria España 2025</title>
+  <style>
+    :root {
+      --azul:    #1a56db;
+      --azul-d:  #1240b0;
+      --verde:   #057a55;
+      --naranja: #d97706;
+      --rojo:    #e02424;
+      --gris-f:  #f3f4f6;
+      --gris-m:  #d1d5db;
+      --gris-d:  #374151;
+      --blanco:  #ffffff;
+      --sombra:  0 2px 10px rgba(0,0,0,.10);
+      --radio:   10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #eef2f7;
+      color: #111827;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ─────────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, #1a56db 0%, #0f3a9c 100%);
+      color: #fff;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+    header svg { flex-shrink: 0; }
+    header h1 { font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
+    header p  { font-size: .82rem; opacity: .85; margin-top: 2px; }
+
+    /* ── LAYOUT ─────────────────────────────────── */
+    .layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      max-width: 1280px;
+      margin: 24px auto;
+      padding: 0 20px 40px;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    /* ── PANEL FORMULARIO ────────────────────────── */
+    .panel-form {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      padding: 28px 24px;
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+    }
+    .panel-form h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gris-d);
+      border-left: 4px solid var(--azul);
+      padding-left: 10px;
+      margin-bottom: 18px;
+    }
+
+    /* ── GRUPO FORMULARIO ────────────────────────── */
+    .form-group { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: .80rem;
+      font-weight: 600;
+      color: #4b5563;
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--gris-m);
+      border-radius: 7px;
+      font-size: .88rem;
+      background: var(--gris-f);
+      transition: border-color .2s;
+      color: #111827;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--azul);
+      background: #fff;
+    }
+
+    /* ── CHECKBOXES ──────────────────────────────── */
+    .checks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--gris-f);
+      border: 1.5px solid var(--gris-m);
+      border-radius: 7px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: .80rem;
+      font-weight: 600;
+      color: #4b5563;
+      transition: border-color .2s, background .2s;
+    }
+    .check-item:has(input:checked) {
+      border-color: var(--azul);
+      background: #eff6ff;
+      color: var(--azul);
+    }
+    .check-item input { width: auto; }
+
+    /* ── SECCIÓN AVANZADA ────────────────────────── */
+    details {
+      background: var(--gris-f);
+      border: 1.5px solid var(--gris-m);
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--gris-d);
+      list-style: none;
+      user-select: none;
+    }
+    summary::after { content: " ▾"; }
+    details[open] summary::after { content: " ▴"; }
+    .details-body { padding: 12px 14px 14px; display: grid; gap: 10px; }
+
+    /* ── BOTONES ─────────────────────────────────── */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--azul); color: #fff; margin-bottom: 8px; }
+    .btn-primary:hover { background: var(--azul-d); }
+    .btn-secondary { background: var(--gris-f); color: var(--gris-d); border: 1.5px solid var(--gris-m); }
+    .btn-secondary:hover { background: var(--gris-m); }
+    .btn-pdf { background: #dc2626; color: #fff; margin-top: 8px; }
+    .btn-pdf:hover { background: #b91c1c; }
+    .btn-reset { background: #fff; color: #6b7280; border: 1.5px solid var(--gris-m); margin-top: 4px; }
+    .btn-reset:hover { background: #fef2f2; color: var(--rojo); border-color: var(--rojo); }
+    .btn-pdf-en { background: #0f766e; color: #fff; margin-top: 4px; }
+    .btn-pdf-en:hover { background: #0d5f58; }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+
+    /* ── SPINNER ─────────────────────────────────── */
+    .spinner {
+      display: none;
+      width: 18px; height: 18px;
+      border: 3px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading .spinner { display: inline-block; }
+    .loading .btn-text { display: none; }
+
+    /* ── ALERTAS ─────────────────────────────────── */
+    #alertas { margin-bottom: 16px; }
+    .alerta {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      border-radius: 7px;
+      padding: 10px 14px;
+      font-size: .82rem;
+      margin-bottom: 8px;
+      display: flex;
+      gap: 8px;
+    }
+
+    /* ── PANEL RESULTADOS ────────────────────────── */
+    .panel-results { display: flex; flex-direction: column; gap: 20px; }
+    .placeholder {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      padding: 60px 32px;
+      text-align: center;
+      color: #9ca3af;
+    }
+    .placeholder svg { margin-bottom: 16px; opacity: .35; }
+    .placeholder h3 { font-size: 1.1rem; margin-bottom: 6px; color: #6b7280; }
+    .placeholder p { font-size: .85rem; }
+
+    /* ── TARJETA KPI ─────────────────────────────── */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .kpi {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      padding: 18px 16px;
+      border-top: 4px solid var(--azul);
+      text-align: center;
+    }
+    .kpi.verde  { border-top-color: var(--verde); }
+    .kpi.naranja{ border-top-color: var(--naranja); }
+    .kpi.rojo   { border-top-color: var(--rojo); }
+    .kpi-label { font-size: .75rem; font-weight: 600; color: #6b7280; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em; }
+    .kpi-valor { font-size: 1.55rem; font-weight: 800; color: #111827; }
+    .kpi-sub   { font-size: .76rem; color: #9ca3af; margin-top: 3px; }
+
+    /* ── CARD GENÉRICA ───────────────────────────── */
+    .card {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      padding: 22px 24px;
+    }
+    .card h3 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--gris-d);
+      border-left: 4px solid var(--azul);
+      padding-left: 10px;
+      margin-bottom: 16px;
+    }
+
+    /* ── TABLA DESGLOSE ──────────────────────────── */
+    .desglose { width: 100%; border-collapse: collapse; font-size: .85rem; }
+    .desglose th {
+      text-align: left;
+      color: #6b7280;
+      font-weight: 600;
+      font-size: .75rem;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      background: var(--gris-f);
+      border-bottom: 2px solid var(--gris-m);
+    }
+    .desglose td { padding: 9px 12px; border-bottom: 1px solid #f0f0f0; }
+    .desglose tr:last-child td { border-bottom: none; }
+    .desglose .total td { font-weight: 700; background: #f0f7ff; }
+    .desglose .ahorro td { color: var(--verde); font-style: italic; }
+    .desglose .monto { text-align: right; font-weight: 600; }
+    .desglose .tipo-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      border-radius: 20px;
+      padding: 2px 9px;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+
+    /* ── BARRA FINANCIACIÓN ──────────────────────── */
+    .bar-wrap {
+      background: var(--gris-f);
+      border-radius: 20px;
+      height: 22px;
+      overflow: hidden;
+      margin: 10px 0;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--azul), #3b82f6);
+      border-radius: 20px;
+      transition: width .6s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .72rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ── TABLA AMORTIZACIÓN ──────────────────────── */
+    .tabla-wrap {
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--gris-m);
+    }
+    .tabla-am {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .82rem;
+    }
+    .tabla-am th {
+      background: #1a56db;
+      color: #fff;
+      padding: 9px 12px;
+      text-align: right;
+      font-size: .76rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tabla-am th:first-child { text-align: center; }
+    .tabla-am td {
+      padding: 8px 12px;
+      text-align: right;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .tabla-am td:first-child { text-align: center; font-weight: 700; color: var(--azul); }
+    .tabla-am tr:nth-child(even) { background: #f8fafc; }
+    .tabla-am tr:last-child td { font-weight: 700; background: #eff6ff; }
+
+    /* ── BONIFICACIÓN BADGE ──────────────────────── */
+    .bonif-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: .82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    /* ── HISTORIAL PANEL ─────────────────────────── */
+    .hist-list { display: flex; flex-direction: column; gap: 8px; max-height: 340px; overflow-y: auto; }
+    .hist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--gris-f);
+      border-radius: 7px;
+      border: 1.5px solid var(--gris-m);
+      cursor: pointer;
+      font-size: .82rem;
+      transition: border-color .2s, background .2s;
+    }
+    .hist-item:hover { border-color: var(--azul); background: #eff6ff; }
+    .hist-item strong { color: var(--gris-d); }
+    .hist-fecha { color: #9ca3af; font-size: .76rem; }
+
+    /* ── RESPONSIVE TABLA AM. ────────────────────── */
+    @media (max-width: 600px) {
+      .kpi-valor { font-size: 1.25rem; }
+      header h1 { font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── HEADER ─────────────────────────────────────── -->
+<header>
+  <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+    <rect width="44" height="44" rx="10" fill="white" fill-opacity=".15"/>
+    <path d="M22 8 L38 20 L38 38 L6 38 L6 20 Z" stroke="white" stroke-width="2.5" fill="none"/>
+    <path d="M17 38 L17 28 Q17 24 22 24 Q27 24 27 28 L27 38" stroke="white" stroke-width="2" fill="none"/>
+    <path d="M6 20 L22 8 L38 20" stroke="#93c5fd" stroke-width="2" fill="none"/>
+  </svg>
+  <div>
+    <h1>Calculadora Hipotecaria España 2025</h1>
+    <p>ITP · IVA · IGIC · AJD · Cuota mensual · Tabla de amortización · PDF</p>
+  </div>
+</header>
+
+<!-- ─── LAYOUT ─────────────────────────────────────── -->
+<div class="layout">
+
+  <!-- ── FORMULARIO ────────────────────────────────── -->
+  <aside class="panel-form">
+    <h2>Datos de la operación</h2>
+
+    <div class="form-group">
+      <label for="ccaa">Comunidad Autónoma</label>
+      <select id="ccaa"></select>
+    </div>
+
+    <div class="form-group">
+      <label for="tipo_vivienda">Tipo de vivienda</label>
+      <select id="tipo_vivienda">
+        <option value="segunda_mano">Segunda mano</option>
+        <option value="obra_nueva">Obra nueva</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="destino">Destino</label>
+      <select id="destino">
+        <option value="primera_vh">1ª Vivienda habitual</option>
+        <option value="segunda_residencia">2ª Residencia / inversión</option>
+        <option value="vpo">VPO / Protección pública</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="precio">Precio de compra (€)</label>
+      <input type="number" id="precio" value="250000" min="1000" step="1000" />
+    </div>
+
+    <div class="form-group">
+      <label for="edad">Edad del comprador</label>
+      <input type="number" id="edad" value="30" min="18" max="80" />
+    </div>
+
+    <div class="form-group">
+      <label for="aportacion">Aportación personal (€)</label>
+      <input type="number" id="aportacion" value="60000" min="0" step="1000" />
+    </div>
+
+    <!-- Checkboxes colectivos -->
+    <label style="margin-bottom:6px;">Colectivos y circunstancias</label>
+    <div class="checks-grid">
+      <label class="check-item">
+        <input type="checkbox" id="residente" checked /> Residente en España
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="discapacidad" /> Discapacidad ≥33%
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="familia_numerosa" /> Familia numerosa
+      </label>
+      <label class="check-item">
+        <input type="checkbox" id="municipio_rural" /> Municipio rural
+      </label>
+    </div>
+
+    <!-- Parámetros avanzados -->
+    <details>
+      <summary>Parámetros hipoteca avanzados</summary>
+      <div class="details-body">
+        <div class="form-group" style="margin:0;">
+          <label for="int_anual">Tipo de interés anual (%)</label>
+          <input type="number" id="int_anual" value="4.3" min="0" max="20" step="0.05" />
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label for="com_apertura_pct">Comisión apertura (%)</label>
+          <input type="number" id="com_apertura_pct" value="1" min="0" max="5" step="0.1" />
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label for="seguros_pct">Seguros vinculados (%)</label>
+          <input type="number" id="seguros_pct" value="3" min="0" max="10" step="0.1" />
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label for="notaria">Notaría (€)</label>
+          <input type="number" id="notaria" value="900" min="0" step="50" />
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label for="registro">Registro (€)</label>
+          <input type="number" id="registro" value="500" min="0" step="50" />
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label for="tasacion">Tasación (€)</label>
+          <input type="number" id="tasacion" value="400" min="0" step="50" />
+        </div>
+      </div>
+    </details>
+
+    <button class="btn btn-primary" id="btnCalcular" onclick="calcular()">
+      <span class="spinner"></span>
+      <span class="btn-text">⚡ Calcular estudio</span>
+    </button>
+    <button class="btn btn-secondary" onclick="verHistorial()">
+      🕑 Ver historial
+    </button>
+    <button class="btn btn-pdf" id="btnPdf" onclick="descargarPdf()" style="display:none;">
+      📄 Descargar PDF (ES)
+    </button>
+    <button class="btn btn-pdf-en" id="btnPdfEn" onclick="descargarPdfEn()" style="display:none;">
+      📄 Download PDF (EN) — Non-Resident
+    </button>
+    <button class="btn btn-reset" onclick="reiniciar()">
+      🔄 Reiniciar campos
+    </button>
+  </aside>
+
+  <!-- ── RESULTADOS ─────────────────────────────────── -->
+  <main class="panel-results" id="results">
+
+    <div id="alertas"></div>
+
+    <div class="placeholder" id="placeholder">
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+        <rect x="8" y="32" width="48" height="26" rx="3" stroke="#9ca3af" stroke-width="2"/>
+        <path d="M8 32 L32 10 L56 32" stroke="#9ca3af" stroke-width="2"/>
+        <rect x="25" y="42" width="14" height="16" rx="2" stroke="#9ca3af" stroke-width="2"/>
+      </svg>
+      <h3>Introduce los datos y calcula</h3>
+      <p>El estudio completo aparecerá aquí: impuestos, gastos, cuota<br>mensual y tabla de amortización año a año.</p>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpis" id="kpis" style="display:none;"></div>
+
+    <!-- Desglose fiscal -->
+    <div class="card" id="card-fiscal" style="display:none;">
+      <h3>🏛️ Desglose fiscal y gastos</h3>
+      <div id="bonif-badge"></div>
+      <table class="desglose" id="tabla-fiscal"></table>
+    </div>
+
+    <!-- Financiación -->
+    <div class="card" id="card-financiacion" style="display:none;">
+      <h3>🏦 Financiación hipotecaria</h3>
+      <div id="info-hipoteca"></div>
+    </div>
+
+    <!-- Tabla amortización -->
+    <div class="card" id="card-amortizacion" style="display:none;">
+      <h3>📅 Tabla de amortización anual</h3>
+      <div class="tabla-wrap">
+        <table class="tabla-am" id="tabla-am"></table>
+      </div>
+    </div>
+
+    <!-- Historial -->
+    <div class="card" id="card-historial" style="display:none;">
+      <h3>🕑 Historial de cálculos</h3>
+      <div class="hist-list" id="hist-list"></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
